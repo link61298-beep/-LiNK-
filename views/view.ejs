@@ -1,0 +1,265 @@
+
+<main class="page-main view-page">
+
+
+  <h1 class="page-title">Reports</h1>
+
+  <style>
+  
+  .reports-table-wrap{
+    max-height: 68vh;      
+    overflow: auto;
+    margin-top: 12px;
+  }
+
+  
+  .reports-table{
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .reports-table th, .reports-table td{
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    vertical-align: top;
+  }
+  .reports-table thead th{
+    background: #3b82f6;   
+    color:#fff;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  
+  .cut{
+    max-width: 160px;     
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  
+  .cut:hover::after{
+    content: attr(data-full);
+    position: absolute;
+    left: 0;
+    bottom: 100%;          
+    transform: translateY(-6px);
+    background: rgba(15,23,42,.96); 
+    color: #e5e7eb;
+    padding: 6px 8px;
+    border-radius: 8px;
+    max-width: 340px;
+    white-space: normal;     
+    line-height: 1.3;
+    z-index: 999;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  }
+</style>
+
+  
+  <form class="filters" method="get" action="/view">
+    <div class="reports-max">
+      <input
+        class="search"
+        type="text"
+        name="q"
+        value="<%= (filters && filters.q) || '' %>"
+        placeholder="Search by item name"
+      />
+
+      <select name="category" id="categoryFilter" class="input">
+  <option value="">All Categories</option>
+  <option value="Electronics">Electronics</option>
+  <option value="Wallet / ID / Cards">Wallet / ID / Cards</option>
+  <option value="Bags / Backpack">Bags / Backpack</option>
+  <option value="Keys">Keys</option>
+  <option value="Personal Accessories">Personal Accessories</option>
+  <option value="Books / School Materials">Books / School Materials</option>
+  <option value="Clothing / Fabric Items">Clothing / Fabric Items</option>
+  <option value="Sports Items">Sports Items</option>
+  <option value="Gadgets / Smart Watches / Earbuds">Gadgets / Smart Watches / Earbuds</option>
+  <option value="Money / Cash">Money / Cash</option>
+  <option value="Umbrella">Umbrella</option>
+  <option value="Water Bottle / Tumbler">Water Bottle / Tumbler</option>
+  <option value="Food Container / Lunch Box">Food Container / Lunch Box</option>
+  <option value="Stationery / Pens / Calculator">Stationery / Pens / Calculator</option>
+  <option value="Others">Others</option>
+</select>
+
+      <select class="select" name="status">
+        <option value="">All Status</option>
+        <option value="Lost"  <%= filters && filters.status==='Lost'  ? 'selected' : '' %>>Lost</option>
+        <option value="Found" <%= filters && filters.status==='Found' ? 'selected' : '' %>>Found</option>
+      </select>
+
+      <button class="btn" type="submit">Search</button>
+    </div>
+  </form>
+
+  <section class="items-card">
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th>Item Name</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th>Date &amp; Time</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>Contact Info</th>
+          <th>Image</th>
+        </tr>
+      </thead>
+      <tbody>
+      <% if (!items || !items.length) { %>
+        <tr><td colspan="8" class="empty">No reports yet.</td></tr>
+      <% } else { items.forEach(it => {
+           const full = it.description || '';
+           const isLong = full.length > 80;
+           const short  = isLong ? (full.slice(0,80) + '…') : full;
+      %>
+        <tr>
+  <td class="trim">
+    <span class="line"><%= it.item_name %></span>
+    <button type="button" class="see-full" data-full="<%- (it.item_name||'').replace(/"/g,'&quot;') %>">See</button>
+  </td>
+
+  <td class="trim">
+    <span class="line"><%= it.category %></span>
+    <button type="button" class="see-full" data-full="<%- (it.category||'').replace(/"/g,'&quot;') %>">See</button>
+  </td>
+
+  <td class="trim">
+    <span class="line"><%= it.description %></span>
+    <button type="button" class="see-full" data-full="<%- (it.description||'').replace(/"/g,'&quot;') %>">See</button>
+  </td>
+
+  <td class="trim">
+  <span class="line"><%= it.datetime %></span>
+    <button type="button" class="see-full" data-full="<%- (it.datetime||'').replace(/"/g,'&quot;') %>">See</button>
+  </td>
+
+  <td class="trim">
+    <span class="line"><%= it.location %></span>
+    <button type="button" class="see-full" data-full="<%- (it.location||'').replace(/"/g,'&quot;') %>">See</button>
+  </td>
+
+  <td>
+    <span class="badge <%= (it.status||'').toLowerCase()==='found' ? 'badge-found' : 'badge-lost' %>">
+      <%= it.status %>
+    </span>
+  </td>
+
+
+  <td class="trim">
+    <span class="line"><%= it.contact %></span>
+    <button type="button" class="see-full" data-full="<%- (it.contact||'').replace(/"/g,'&quot;') %>">See</button>
+  </td>
+
+
+  <td class="image-cell">
+    <% if (it.image_path) { %>
+      <button type="button" class="view-photo" data-img="<%= it.image_path %>">View</button>
+    <% } else { %>
+      <span class="no-image">No Image</span>
+    <% } %>
+  </td>
+</tr>
+      <% }); } %>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal-body">
+    <button class="modal-close" aria-label="Close">×</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+
+  document.querySelectorAll('.see-more').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const html = '<div class="modal-text">'+(btn.getAttribute('data-full')||'')+'</div>';
+      openModal(html);
+    });
+  });
+
+
+  document.querySelectorAll('.view-photo').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const src = btn.getAttribute('data-img');
+      openModal('<img class="modal-img" src="'+src+'" alt="image">');
+    });
+  });
+
+  const modal = document.getElementById('modal');
+  const body  = document.getElementById('modal-content');
+  function openModal(html){ body.innerHTML = html; modal.hidden = false; document.body.style.overflow='hidden'; }
+  function closeModal(){ modal.hidden = true; body.innerHTML=''; document.body.style.overflow=''; }
+  modal.querySelector('.modal-backdrop').addEventListener('click', closeModal);
+  modal.querySelector('.modal-close').addEventListener('click', closeModal);
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+
+ 
+  function checkOverflowForCell(cell) {
+    const line = cell.querySelector('.line');
+    if (!line) return;
+    const needsSee = line.scrollWidth > line.clientWidth;
+    cell.classList.toggle('show-see', needsSee);
+  }
+
+  function checkAllOverflow() {
+    document.querySelectorAll('td.trim').forEach(checkOverflowForCell);
+  }
+
+
+  window.addEventListener('load', checkAllOverflow);
+  window.addEventListener('resize', checkAllOverflow);
+  
+</script>
+
+<script>
+
+  function ensureModalHelpers(){
+    if (typeof openModal === 'function') return true;
+    const modal = document.getElementById('modal');
+    if (!modal) return false;
+    const body  = document.getElementById('modal-content');
+    window.openModal = function(html){
+      body.innerHTML = html;
+      modal.hidden = false;
+      document.body.style.overflow='hidden';
+    };
+    window.closeModal = function(){
+      modal.hidden = true;
+      body.innerHTML = '';
+      document.body.style.overflow='';
+    };
+    const back = modal.querySelector('.modal-backdrop');
+    const xbtn = modal.querySelector('.modal-close');
+    if (back) back.addEventListener('click', closeModal);
+    if (xbtn) xbtn.addEventListener('click', closeModal);
+    document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
+    return true;
+  }
+
+  (function(){
+    ensureModalHelpers();
+    document.querySelectorAll('.see-full').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const txt = btn.getAttribute('data-full') || '';
+        openModal('<div class="modal-text">'+ txt +'</div>');
+      });
+    });
+
+  })();
+</script>

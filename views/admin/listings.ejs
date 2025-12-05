@@ -1,0 +1,320 @@
+
+
+<style>
+  :root{
+    --bg:#0e1626;
+    --panel:rgba(18,30,50,.72);
+    --panel-soft:rgba(18,30,50,.60);
+    --line:rgba(255,255,255,.08);
+    --ink:#cfe3ff;
+    --ink-dim:#a9c3ef;
+    --accent:#4aa3ff;
+    --danger:#ff7a7a;
+    --good:#27d07e;
+    --pill:#132337;
+  }
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+  .admin-wrap{max-width:12020px;margin:0 auto;padding:22px 10px 80px}
+  .row{display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:start}
+
+
+  .side-card{position:sticky;top:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .side-title{font-weight:800;margin:0 0 10px}
+  .side-link{display:block;margin:10px 0;padding:12px 14px;border-radius:12px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.02);font-weight:600}
+  .side-link.active{outline:2px solid var(--accent);background:rgba(74,163,255,.10)}
+
+  .card{background:var(--panel-soft);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .left-tools{display:flex;gap:8px;align-items:center}
+  .right-tools{display:flex;gap:8px}
+  .input{height:36px;padding:0 12px;border-radius:120px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink)}
+  .btn{height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-weight:700;cursor:pointer}
+  .btn.primary{background:#2b7be1}
+  .btn.good{background:#21b36b}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  thead th{background:#132337;color:#fff;padding:10px 12px;text-align:left;font-weight:900}
+  tbody td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+  tbody tr:hover{background:rgba(255,255,255,.03)}
+  .status-pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;background:#0a233a}
+  .status-lost{color:#ffb7b7}
+  .status-found{color:#a7ffb0}
+  .thumb{width:66px;height:66px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#0a1322}
+  .desc{max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .see{margin-left:6px;font-size:12px;color:var(--accent);cursor:pointer}
+  .check{width:18px;height:18px}
+  .actions{display:flex;gap:8px}
+  .btn.danger{color:var(--danger);border-color:rgba(255,122,122,.35);background:rgba(255,122,122,.06)}
+</style>
+
+<div class="admin-wrap">
+  <div class="row">
+
+    <aside class="side-card">
+      <div class="side-title">Admin Panel</div>
+     
+      <a class="side-link" href="/admin/users">Manage Users</a>
+      <a class="side-link active" href="/admin/listings">Manage Listings</a>
+      <a class="side-link" href="/admin/settings">Settings</a>
+    </aside>
+
+
+    <main>
+      <div class="card">
+        <div class="toolbar">
+          <div class="left-tools">
+            <form method="get" action="/admin/listings" style="display:flex;gap:8px">
+              <input class="input" type="text" name="q" placeholder="Search listings..." value="<%= q || '' %>">
+              <select class="input" name="only">
+                <option value="all"   <%= only==='all'?'selected':'' %>>All</option>
+                <option value="lost"  <%= only==='lost'?'selected':'' %>>Lost</option>
+                <option value="found" <%= only==='found'?'selected':'' %>>Found</option>
+              </select>
+              <button class="btn primary" type="submit">Search</button>
+            </form>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px"></th>
+              <th>Contact Number</th>
+              <th>Item Name</th>
+              <th>Category</th>
+              <th>Description</th>
+              <th>Date &amp; Time</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Image</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% (items||[]).forEach(r => { %>
+              <tr data-id="<%= r.id %>" data-status="<%= (r.status||'').toLowerCase() %>">
+                <td>
+                  <% if (!r.verified_at) { %>
+                    
+                  <% } else { %>
+                    <span style="color:#7fffb0;font-weight:800">✅</span>
+                  <% } %>
+                </td>
+                <td><%= r.email || '-' %></td>
+                <td><%= r.item_name %></td>
+                <td><%= r.category %></td>
+                <td>
+                  <% const d = r.description || ''; %>
+                  <span class="desc"><%= d %></span>
+                  <% if (d.length > 60) { %>
+                    <span class="see" data-full="<%- d.replace(/"/g,'&quot;') %>">See</span>
+                  <% } %>
+                </td>
+                <td><%= r.created_at || '' %></td>
+                <td><%= r.location %></td>
+                <td>
+                  <% const s = (r.status||'').toLowerCase(); %>
+                  <span class="status-pill <%= s==='lost'?'status-lost':'status-found' %>">
+                    <%= (s||'').charAt(0).toUpperCase()+s.slice(1) %>
+                  </span>
+                </td>
+                <td>
+                  <% if (r.image_path) { %>
+                    <img class="thumb" src="<%= r.image_path %>" alt="">
+                  <% } %>
+                </td>
+                <td>
+  <div class="actions">
+    <form method="post" action="/admin/listings/<%= r.id %>/delete"
+          onsubmit="return confirm('Delete this listing?')">
+      <button class="btn danger" type="submit">Delete</button>
+    </form>
+
+    <% if (r.verified_at) { %>
+ 
+      
+    <% } %>
+  </div>
+</td>
+              </tr>
+            <% }) %>
+
+            <% if ((items||[]).length === 0) { %>
+              <tr><td colspan="10" style="opacity:.7">No listings.</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="mailModal" style="display:none;position:fixed;inset:0;align-items:center;justify-content:center;z-index:9999">
+  <div id="mailOverlay" style="position:absolute;inset:0;background:rgba(2,6,12,.75)"></div>
+  <div style="position:relative;max-width:520px;width:92%;background:linear-gradient(#0b1724,#06101a);border-radius:10px;padding:18px;border:1px solid rgba(255,255,255,.06);box-shadow:0 20px 50px rgba(0,0,0,.6)">
+    <h3 style="margin:0 0 12px;text-align:center;color:var(--ink);font-weight:800">Send Email</h3>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <label style="font-size:13px;color:var(--ink-dim)">To</label>
+      <input id="mailTo" type="email" style="height:36px;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--ink)">
+
+      <label style="font-size:13px;color:var(--ink-dim)">Subject</label>
+      <input id="mailSubject" type="text" style="height:36px;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--ink)">
+
+      <label style="font-size:13px;color:var(--ink-dim)">Message</label>
+      <textarea id="mailMessage" rows="6" style="padding:8px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--ink)"></textarea>
+    </div>
+
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+      <button id="mailCancel" class="btn" type="button">Cancel</button>
+      <button id="mailSend" class="btn good" type="button">Send</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const body = document.getElementById('listBody');
+  const verifyBtn = document.getElementById('verifyBtn');
+
+
+  const mailModal = document.getElementById('mailModal');
+  const mailOverlay = document.getElementById('mailOverlay');
+  const mailTo = document.getElementById('mailTo');
+  const mailSubject = document.getElementById('mailSubject');
+  const mailMessage = document.getElementById('mailMessage');
+  const mailCancel = document.getElementById('mailCancel');
+  const mailSend = document.getElementById('mailSend');
+
+
+  function makeVerifiedMark() {
+    const span = document.createElement('span');
+    span.style.color = '#7fffb0';
+    span.style.fontWeight = '800';
+    span.textContent = 'Verified';
+    return span;
+  }
+
+  function makeMailButton(email, id) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn mail';
+    btn.setAttribute('data-email', email || '');
+    btn.setAttribute('data-id', id || '');
+    btn.title = 'Send email';
+    btn.textContent = '✈';
+    return btn;
+  }
+
+
+  body.addEventListener('click', e=>{
+    const t = e.target;
+    if (t.classList.contains('see')) {
+      const full = t.getAttribute('data-full') || '';
+      alert(full);
+    }
+ 
+    if (t.classList.contains('mail')) {
+      openMailModal(t.getAttribute('data-email') || '', parseInt(t.getAttribute('data-id')||0,10));
+    }
+  });
+
+
+  function selection(){
+    const rows = [...body.querySelectorAll('tr')].filter(r => !r.querySelector('.check')?.disabled);
+    const picks = rows.filter(r => r.querySelector('.check')?.checked);
+    if (picks.length !== 2) return {ok:false};
+    const s = picks.map(r => (r.dataset.status||'').toLowerCase());
+    const ok = s.includes('lost') && s.includes('found');
+    return {ok, ids: picks.map(r=>parseInt(r.dataset.id,10)), picks};
+  }
+
+  body.addEventListener('change', e=>{
+    if (e.target.classList.contains('check')) {
+      const sel = selection();
+      verifyBtn.disabled = !sel.ok;
+
+      const checked = [...body.querySelectorAll('.check:checked')];
+      if (checked.length > 2) {
+        e.target.checked = false;
+      }
+    }
+  });
+
+  verifyBtn.addEventListener('click', async ()=>{
+    const sel = selection();
+    if (!sel.ok) return;
+    verifyBtn.disabled = true;
+    try {
+      const r = await fetch('/admin/listings/verify', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ ids: sel.ids })
+      });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error||'verify failed');
+
+
+      sel.picks.forEach(row => {
+
+        const firstCell = row.querySelector('td');
+        if (firstCell) {
+          firstCell.innerHTML = '';
+          firstCell.appendChild(makeVerifiedMark());
+        }
+
+
+        const actions = row.querySelector('.actions');
+        const email = row.querySelector('td:nth-child(2)')?.textContent?.trim() || '';
+        const id = row.dataset.id;
+        if (actions && !actions.querySelector('.mail')) {
+          actions.appendChild(makeMailButton(email, id));
+        }
+
+        const chk = row.querySelector('.check');
+        if (chk) {
+          chk.checked = false;
+          chk.disabled = true;
+        }
+      });
+
+      [...body.querySelectorAll('.check:checked')].forEach(ch => ch.checked = false);
+
+      verifyBtn.disabled = true;
+
+    } catch(err){
+      alert(err.message || 'Verify error');
+      verifyBtn.disabled = false;
+    }
+  });
+
+  function openMailModal(email, id){
+    mailTo.value = email || '';
+    mailSubject.value = `Item found (listing #${id})`;
+    mailMessage.value = `Hello,\n\nWe have verified a match for your listing (ID ${id}). Please reply or come by to claim the item.\n\nThanks,\nAdmin`;
+    mailModal.style.display = 'flex';
+  }
+
+  function closeMailModal(){
+    mailModal.style.display = 'none';
+  }
+
+
+  mailCancel.addEventListener('click', closeMailModal);
+  mailOverlay.addEventListener('click', closeMailModal);
+
+
+  mailSend.addEventListener('click', ()=>{
+    const to = (mailTo.value || '').trim();
+    if (!to) { alert('Recipient email is required'); return; }
+    const subj = encodeURIComponent(mailSubject.value || '');
+    const body = encodeURIComponent(mailMessage.value || '');
+
+    const mailto = `mailto:${encodeURIComponent(to)}?subject=${subj}&body=${body}`;
+    window.location.href = mailto;
+    closeMailModal();
+  });
+
+})();
+</script>

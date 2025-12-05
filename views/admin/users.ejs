@@ -1,0 +1,113 @@
+
+<style>
+  :root{
+    --bg:#0e1a28;
+    --panel:rgba(18,30,50,.72);
+    --panel-soft:rgba(18,30,50,.60);
+    --line:rgba(255,255,255,.08);
+    --ink:#cfe3ff;
+    --ink-dim:#a9c3ef;
+    --accent:#2e82ff;
+    --accent-ink:#eaf3ff;
+    --danger:#ff5c5c;
+  }
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+  .admin-wrap{max-width:12200px;margin:0 auto;padding:22px 10px 80px}
+  .row{display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:start}
+
+  .side-card{position:sticky;top:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .side-title{font-weight:800;margin:0 0 10px}
+  .side-link{display:block;margin:10px 0;padding:12px 14px;border-radius:12px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.02);font-weight:600}
+  .side-link.active{outline:2px solid var(--accent);background:rgba(74,163,255,.10)}
+
+  .card{background:var(--panel-soft); border:1px solid var(--line); border-radius:18px; padding:18px }
+  .page-title{font-size:28px;font-weight:900;margin:0 0 16px;text-align:center}
+
+
+  .table{width:100%;border-collapse:collapse;font-size:14px}
+  .table thead th{
+    background:#132337;color:#fff;padding:10px 12px;text-align:left;font-weight:900;
+  }
+  .table tbody td{padding:7px 10px;border-top:1px solid var(--line);color:var(--ink)}
+  .table tbody tr:hover{background:rgba(255,255,255,.03)}
+  .role-admin{color:#ffb7b7;font-weight:800}
+  .role-user{color:#a7ffb0;font-weight:800}
+
+
+  .btns{display:flex;gap:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;padding:6px 10px;font-size:12px;
+    background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.12);
+    border-radius:8px;text-decoration:none;font-weight:600
+  }
+  .btn.danger{color:var(--danger);border-color:rgba(255,122,122,.35);background:rgba(255,122,122,.06)}
+  .btn:focus,.btn:hover{outline:2px solid var(--accent)}
+
+
+</style>
+
+<div class="admin-wrap">
+  <div class="row">
+ 
+    <aside class="side-card">
+      <div class="side-title">Admin Panel</div>
+      
+      <a class="side-link active" href="/admin/users">Manage Users</a>
+      <a class="side-link" href="/admin/listings">Manage Listings</a>
+      <a class="side-link" href="/admin/settings">Settings</a>
+    </aside>
+
+
+    <main>
+      <div class="card">
+        <h1 class="page-title">Manage Users</h1>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width:70px">ID</th>
+              <th style="width:28%">Name</th>
+              <th style="width:34%">Email/Gmail</th>
+              <th style="width:110px">Role</th>
+              <th style="width:190px">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% (users||[]).forEach(u => { %>
+              <tr>
+                <td><%= u.id %></td>
+                <td><%= u.name %></td>
+                <td><%= u.email %></td>
+                <td>
+                  <% if (u.is_admin) { %>
+                    <span class="role-admin">Admin</span>
+                  <% } else { %>
+                    <span class="role-user">User</span>
+                  <% } %>
+                </td>
+                <td>
+                  <div class="btns">
+               
+                    <a class="btn" href="/admin/users/<%= u.id %>">✏️ Edit</a>
+
+                  
+                    <% if (u.id !== 1) { %>
+                      <form method="post" action="/admin/users/<%= u.id %>/delete"
+                            onsubmit="return confirm('Delete this user?')">
+                        <button type="submit" class="btn danger">🗑 Delete</button>
+                      </form>
+                    <% } %>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+
+            <% if ((users||[]).length === 0) { %>
+              <tr><td colspan="5" style="opacity:.7">No users yet.</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>

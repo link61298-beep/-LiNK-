@@ -1,0 +1,188 @@
+<style>
+  :root{
+    --bg:#0e1626;
+    --panel:rgba(18,30,50,.72);
+    --panel-soft:rgba(18,30,50,.60);
+    --line:rgba(255,255,255,.08);
+    --ink:#cfe3ff;
+    --ink-dim:#a9c3ef;
+    --accent:#4aa3ff;
+    --danger:#ff7a7a;
+    --good:#27d07e;
+    --pill:#132337;
+  }
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+  .admin-wrap{max-width:12200px;margin:0 auto;padding:22px 10px 80px}
+  .row{display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:start}
+
+  .side-card{position:sticky;top:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .side-title{font-weight:800;margin:0 0 10px}
+  .side-link{display:block;margin:10px 0;padding:12px 14px;border-radius:12px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.02);font-weight:600}
+  .side-link.active{outline:2px solid var(--accent);background:rgba(74,163,255,.10)}
+
+  .card{background:var(--panel-soft);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .input{height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);width:100%}
+  .btn{height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-weight:700;cursor:pointer}
+  .btn.primary{background:#2b7be1}
+  .btn.good{background:#21b36b}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .form-group{margin-bottom:16px}
+  label{display:block;margin-bottom:5px;font-weight:600;color:var(--ink-dim)}
+
+  .pw-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.pw-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--ink-dim);
+  font-size: 17px;
+  user-select: none;
+}
+</style>
+
+<div class="admin-wrap">
+  <div class="row">
+
+    <aside class="side-card">
+      <div class="side-title">Admin Panel</div>
+     
+      <a class="side-link" href="/admin/users">Manage Users</a>
+      <a class="side-link" href="/admin/listings">Manage Listings</a>
+      <a class="side-link active" href="/admin/settings">Settings</a>
+    </aside>
+
+    
+
+    <main>
+      <div class="card">
+        <h2 style="margin-top:0">Settings</h2>
+        <form method="POST" action="/admin/settings/email">
+          
+
+
+     
+<div style="display:flex;gap:10px;margin-bottom:16px">
+  <a href="/dashboard" class="btn" style="padding:3px 10px;font-weight:500;font-size:14px;border-radius:10px;text-decoration:none; background-color:#142966;">User Dashboard</a>
+  <a href="/logout" class="btn" style="padding:3px 10px;font-weight:500;font-size:14px;border-radius:10px;text-decoration:none; background-color:#1F3D99;">Logout</a>
+</div>
+        
+
+        <form method="POST" action="/admin/settings/email">
+          <div class="form-group">
+            <label for="email">Email / Gmail</label>
+            <input type="email" id="email" name="email" value="<%= user.email %>" required class="input">
+          </div>
+          <button type="submit" class="btn good">Update Email</button>
+        </form>
+
+        <hr style="margin:20px 0;border-color:var(--line)">
+
+       <!-- Password update -->
+<form id="passwordForm">  
+  <div class="form-group">  
+    <label for="current">Current Password</label>  
+    <div class="pw-wrap">  
+      <input type="password" id="current" name="current" required class="input">  
+      <span class="pw-toggle" onclick="togglePw('current', this)">🙈</span>  
+    </div>  
+  </div>  
+
+  <div class="form-group">  
+    <label for="new">New Password</label>  
+    <div class="pw-wrap">  
+      <input type="password" id="new" name="new" required class="input">  
+      <span class="pw-toggle" onclick="togglePw('new', this)">🙈</span>  
+    </div>  
+  </div>  
+
+  <div class="form-group">  
+    <label for="confirm">Confirm New Password</label>  
+    <div class="pw-wrap">  
+      <input type="password" id="confirm" name="confirm" required class="input">  
+      <span class="pw-toggle" onclick="togglePw('confirm', this)">🙈</span>  
+    </div>  
+  </div>  
+
+  <button type="submit" class="btn good">Change Password</button>  
+  <p id="pwMessage" style="margin-top:10px;"></p>
+</form>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+function togglePw(id, icon) {  
+    let field = document.getElementById(id);  
+    if (field.type === "password") {  
+        field.type = "text";  
+        icon.textContent = "🙉";  
+    } else {  
+        field.type = "password";  
+        icon.textContent = "🙈";  
+    }  
+}
+
+// AJAX password change with success UI
+document.getElementById('passwordForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+
+    const current = document.getElementById('current').value.trim();
+    const newPass = document.getElementById('new').value.trim();
+    const confirm = document.getElementById('confirm').value.trim();
+    const msgEl = document.getElementById('pwMessage');
+
+    msgEl.textContent = '';
+    msgEl.style.color = 'var(--ink)';
+    msgEl.style.opacity = 1;
+
+    try {
+        const res = await fetch('/admin/settings/password', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ current, new: newPass, confirm })
+        });
+        const data = await res.json();
+
+        if (data.ok) {
+            // Success UI
+            msgEl.textContent = data.message;
+            msgEl.style.color = 'var(--good)';
+            msgEl.style.background = 'rgba(39,208,126,0.1)';
+            msgEl.style.padding = '8px';
+            msgEl.style.borderRadius = '5px';
+            msgEl.style.transition = 'opacity 0.5s';
+
+            // Clear form
+            document.getElementById('current').value = '';
+            document.getElementById('new').value = '';
+            document.getElementById('confirm').value = '';
+
+            // Fade out after 3 seconds
+            setTimeout(() => {
+                msgEl.style.opacity = 0;
+            }, 3000);
+        } else {
+            // Error UI
+            msgEl.textContent = data.message || 'Error';
+            msgEl.style.color = 'var(--danger)';
+            msgEl.style.background = 'rgba(255,122,122,0.1)';
+            msgEl.style.padding = '8px';
+            msgEl.style.borderRadius = '5px';
+        }
+    } catch(err) {
+        msgEl.textContent = 'Server error.';
+        msgEl.style.color = 'var(--danger)';
+        msgEl.style.background = 'rgba(255,122,122,0.1)';
+        msgEl.style.padding = '8px';
+        msgEl.style.borderRadius = '5px';
+    }
+});
+</script>

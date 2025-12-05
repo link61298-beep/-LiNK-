@@ -1,0 +1,70 @@
+<section class="report-wrap">
+  <h1 class="page-title">Report Item</h1>
+
+  <form action="/report" method="post" enctype="multipart/form-data" class="form-card">
+    <div class="grid">
+      <div class="field">
+        <label for="item_name">Item Name</label>
+        <input id="item_name" name="item_name" type="text" placeholder="e.g., Charger" required>
+      </div>
+
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+          <option value="">Select Category</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Wallet / ID / Cards">Wallet / ID / Cards</option>
+          <option value="Bags / Backpack">Bags / Backpack</option>
+          <option value="Keys">Keys</option>
+          <option value="Personal Accessories">Personal Accessories</option>
+          <option value="Books / School Materials">Books / School Materials</option>
+          <option value="Clothing / Fabric Items">Clothing / Fabric Items</option>
+          <option value="Sports Items">Sports Items</option>
+          <option value="Gadgets / Smart Watches / Earbuds">Gadgets / Smart Watches / Earbuds</option>
+          <option value="Money / Cash">Money / Cash</option>
+          <option value="Umbrella">Umbrella</option>
+          <option value="Water Bottle / Tumbler">Water Bottle / Tumbler</option>
+          <option value="Food Container / Lunch Box">Food Container / Lunch Box</option>
+          <option value="Stationery / Pens / Calculator">Stationery / Pens / Calculator</option>
+          <option value="Others">Others</option>
+        </select>
+      </div>
+
+      <div class="field col-2">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" placeholder="Describe the item (brand, color, details)"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="date_time">Date &amp; Time</label>
+        <input id="date_time" name="date_time" type="datetime-local" required>
+      </div>
+
+      <div class="field">
+        <label for="location">Location (Where Lost/Found)</label>
+        <input id="location" name="location" type="text" placeholder="e.g., UniMall" required>
+      </div>
+
+      <div class="field">
+        <label for="status">Status</label>
+        <select id="status" name="status" required>
+          <option value="">Select Status</option>
+          <option value="Lost">Lost</option>
+          <option value="Found">Found</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="contact">Contact Information</label>
+        <input id="contact" name="contact" type="text" placeholder="Phone or email" required>
+      </div>
+
+      <div class="field col-2">
+        <label for="image">Image</label>
+        <input id="image" name="image" type="file" accept="image/*">
+      </div>
+    </div>
+
+    <button class="btn btn-primary full-btn" type="submit">Report Item</button>
+  </form>
+</section>

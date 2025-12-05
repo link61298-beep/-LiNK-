@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="<%= typeof pageClass !== 'undefined' ? pageClass : '' %>">
+
+
+  <nav class="navbar" style="position:relative; z-index:2000;">
+  <% const isAdmin = (typeof adminMode !== 'undefined' && adminMode === true); %>
+
+<% if (locals.user && locals.user.is_admin) { %>
+
+<% } %>
+
+  <div class="nav-left">
+    <a class="brand" href="/">LiNK</a>
+
+    <% if (!isAdmin) { %>
+      <a class="nav-link" href="/">Home</a>
+
+      <% if (locals.user) { %>
+        <a class="nav-link" href="/report">Report Item</a>
+      <% } %>
+
+      <a class="nav-link" href="/view">View Items</a>
+    <% } %>
+  </div>
+
+  <div class="nav-right">
+    <% if (locals.user) { %>
+      <div class="profile">
+        <button class="profile-btn" type="button" aria-expanded="false">
+          <span class="avatar"><%= (locals.user.name || 'U').charAt(0).toUpperCase() %></span>
+          <span class="profile-name"><%= locals.user.name %></span>
+          <span class="chev">▾</span>
+        </button>
+
+        <div class="profile-menu" hidden>
+          <a href="/listings">User Dashboard</a>
+          <% if (locals.user.is_admin) { %>
+            <a href="/admin/users">Admin Panel</a>
+          <% } %>
+          <a class="logout" href="/logout">Logout</a>
+        </div>
+      </div>
+    <% } else { %>
+      <a class="nav-btn login-btn" href="/login">Login</a>
+      <a class="nav-btn signup-btn" href="/signup">Sign Up</a>
+    <% } %>
+  </div>
+</nav>
+
+  <main class="page-main">
+    <%- body %>
+  </main>
+
+  <script>
+    (function () {
+      const btn = document.querySelector('.profile-btn');
+      const menu = document.querySelector('.profile-menu');
+      if (!btn || !menu) return;
+
+      const close = (e) => {
+        if (!menu.hidden && !e.target.closest('.profile')) {
+          menu.hidden = true;
+          btn.setAttribute('aria-expanded', 'false');
+          document.removeEventListener('click', close);
+        }
+      };
+
+      btn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const open = menu.hidden;
+  menu.hidden = !open;
+  btn.setAttribute('aria-expanded', String(open));
+
+  menu.style.zIndex = open ? '2147483603' : '';
+  if (open) document.addEventListener('click', close);
+});
+
+    })();
+  </script>
+
+
+
+</body>
+</html>

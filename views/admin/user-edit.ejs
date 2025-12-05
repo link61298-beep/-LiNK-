@@ -1,0 +1,82 @@
+
+
+<style>
+  :root{
+    --bg:#0e1626; --panel:rgba(18,30,50,.72); --soft:rgba(18,30,50,.60);
+    --line:rgba(255,255,255,.08); --ink:#cfe3ff; --accent:#4aa3ff;
+  }
+  body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 18px 80px}
+  .card{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:22px;max-width:560px;margin:0 auto}
+  .title{margin:0 0 16px;text-align:center;font-size:26px;font-weight:900}
+  .f{display:flex;flex-direction:column;gap:12px}
+  label{font-weight:800;font-size:13px;color:#e9f2ff}
+  input,select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink)}
+  .row{display:grid;grid-template-columns:1fr;gap:12px}
+  .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+  .btn{padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:var(--ink);font-weight:800;text-decoration:none}
+  .btn.primary{outline:2px solid var(--accent)}
+
+
+select {
+  width: 100%;
+  padding: 10px 12px;
+  background: rgba(18,30,50,.75);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 10px;
+  color: #cfe3ff;
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+  box-shadow: inset 0 0 10px rgba(74,163,255,0.15);
+}
+
+
+
+
+select option {
+  background: #0e1626;
+  color: #cfe3ff;
+  font-weight: 600;
+  padding: 8px;
+}
+</style>
+
+<div class="wrap">
+  <div class="card">
+    <h1 class="title">Edit User</h1>
+
+    <form method="post" action="/admin/users/<%= target.id %>">
+      <div class="f">
+        <div>
+          <label>Username</label>
+          <input name="name" value="<%= target.name || '' %>" required>
+        </div>
+        <div>
+          <label>Email/Gmail</label>
+          <input type="email" name="email" value="<%= target.email || '' %>" required>
+        </div>
+
+        <% if (isMain) { %>
+          <div>
+            <label>Role</label>
+            <select name="role">
+              <option value="User"  <%= target.is_admin ? '' : 'selected' %>>User</option>
+              <option value="Admin" <%= target.is_admin ? 'selected' : '' %>>Admin</option>
+            </select>
+          </div>
+        <% } else { %>
+    
+          <input type="hidden" name="role" value="<%= target.is_admin ? 'Admin' : 'User' %>">
+        <% } %>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="/admin/users">Cancel</a>
+        <button class="btn primary" type="submit">Update</button>
+      </div>
+    </form>
+  </div>
+</div>

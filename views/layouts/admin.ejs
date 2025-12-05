@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= title || 'Admin' %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    :root{
+      --bg:#0f1b2d;
+      --panel:rgba(18,30,50,.72);
+      --panel-border:rgba(255,255,255,.06);
+      --text:#cfe3ff;
+      --accent:#4aa3ff;
+      --accent-soft:rgba(74,163,255,.12);
+      --danger:#ff5d6c;
+    }
+    body.admin {
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(74,163,255,.08), transparent), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .admin-topbar{
+      position:sticky; top:0; z-index:2000;
+      display:flex; justify-content:space-between; align-items:center;
+      padding:12px 18px;
+      background:var(--panel);
+      border-bottom:1px solid var(--panel-border);
+      backdrop-filter:blur(8px);
+    }
+    .brand{font-weight:800; color:var(--text); text-decoration:none;}
+    .nav-links{display:flex; gap:10px;}
+    .nav-link{
+      padding:8px 12px; border-radius:10px;
+      color:var(--text); text-decoration:none;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--panel-border);
+      font-weight:600;
+    }
+    .nav-link.active{background:var(--accent-soft); outline:2px solid var(--accent);}
+
+    .profile{position:relative;}
+    .profile-btn{
+      padding:8px 12px; border-radius:10px;
+      border:1px solid var(--panel-border);
+      background:rgba(255,255,255,.05);
+      color:var(--text); cursor:pointer; font-weight:600;
+      display:flex; align-items:center; gap:8px;
+    }
+    .menu{
+      position:absolute; right:0; margin-top:6px; padding:6px;
+      width:200px; border-radius:10px;
+      background:var(--panel); border:1px solid var(--panel-border);
+      display:none;
+    }
+    .menu.open{display:block;}
+    .menu a,.menu button{
+      display:block; width:100%; text-align:left;
+      padding:10px 10px; border-radius:8px;
+      background:none; border:none; color:var(--text);
+      text-decoration:none; font-weight:600; cursor:pointer;
+    }
+    .menu a:hover, .menu button:hover{background:rgba(255,255,255,.09);}
+    button.danger{color:var(--danger);}
+    .admin-container{max-width:1200px; margin:20px auto; padding:10px;}
+  </style>
+</head>
+<body class="admin">
+
+<header class="admin-topbar">
+  <div class="nav-left">
+    <a class="brand" href="/admin/dashboard">LiNK</a>
+    <nav class="nav-links">
+      <a class="nav-link <%= active==='dashboard'?'active':'' %>" href="/admin/dashboard">Dashboard</a>
+      <a class="nav-link <%= active==='users'?'active':'' %>" href="/admin/users">Users</a>
+      <a class="nav-link <%= active==='listings'?'active':'' %>" href="/admin/listings">Listings</a>
+    </nav>
+  </div>
+
+  <div class="profile">
+    <button class="profile-btn" type="button">
+      <%= (user && (user.name || user.email)) || 'Account' %> ▾
+    </button>
+    <div class="menu">
+      <a href="/admin/dashboard">Admin Panel</a>
+      <a href="/dashboard">User Dashboard</a>
+      <a href="/admin/settings">Settings</a>
+      
+      <form method="post" action="/logout">
+        <button class="danger">Logout</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<div class="admin-container">
+  <%- body %>
+</div>
+
+<script>
+(function(){
+  const btn=document.querySelector('.profile-btn');
+  const menu=document.querySelector('.menu');
+  btn.addEventListener('click',()=>{
+    menu.classList.toggle('open');
+  });
+  window.addEventListener('click',(e)=>{
+    if(!e.target.closest('.profile')) menu.classList.remove('open');
+  });
+})();
+</script>
+
+</body>
+</html>

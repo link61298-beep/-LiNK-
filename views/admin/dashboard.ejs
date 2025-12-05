@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin • Dashboard</title>
+
+
+  <style>
+    :root{
+      --bg:#0e1a28;
+      --panel:#132337;
+      --panel-2:#172a44;
+      --muted:#7f9dbd;
+      --text:#eaf2ff;
+      --brand:#6fb3ff;
+      --accent:#2e82ff;
+      --ok:#19c37d;
+      --bad:#ff5c5c;
+      --chip:#1b3352;
+      --chip-border:#2b4264;
+      --line:#223a5b;
+      --hover:rgba(255,255,255,.05);
+      --shadow: 0 6px 20px rgba(0,0,0,.35);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(1200px 800px at 70% -20%, #163051, transparent) var(--bg);
+      color:var(--text);
+    }
+
+    
+    .topbar{
+      height:64px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 20px;
+      background:linear-gradient(180deg, #0d1929, #0b1523);
+      border-bottom:1px solid var(--line);
+      position:sticky; top:0; z-index:50;
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center; font-weight:800; letter-spacing:.3px; font-size:22px;
+    }
+    .brand .dot{width:22px;height:22px;border-radius:50%;background:var(--brand);box-shadow:0 0 18px #6fb3ff80 inset}
+    .brand .text{color:#b9d6ff}
+    .user-menu{
+      display:flex; align-items:center; gap:10px; padding:6px 10px; border:1px solid var(--line);
+      background:#0c1726; border-radius:12px; cursor:default
+    }
+    .user-avatar{width:26px;height:26px;border-radius:50%; background:linear-gradient(135deg,#1e3b63,#234772)}
+    .user-name{color:#cfe3ff;font-weight:600;font-size:14px}
+
+  
+    .shell{display:grid; grid-template-columns: 240px 1fr; gap:22px; padding:22px; max-width:1280px; margin:0 auto}
+    .sidebar{
+      position:sticky; top:86px;
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:18px;
+      height:fit-content;
+      box-shadow:var(--shadow);
+    }
+    .side-title{color:#9fc2ff;font-weight:700;margin:4px 6px 12px}
+    .navbtn{
+      width:100%; text-align:left; padding:10px 12px; border-radius:12px; border:1px solid var(--chip-border);
+      background:var(--chip); color:#cfe0ff; margin-bottom:10px; font-weight:600; cursor:pointer;
+    }
+    .navbtn:hover{background:var(--hover)}
+    .navbtn.active{outline:2px solid var(--accent); background:#0f2138}
+
+    .content{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+
+
+    .page-title{margin:2px 4px 18px; font-size:26px; letter-spacing:.2px}
+    .cards{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-bottom:18px}
+    .card{
+      background:var(--panel-2);
+      border:1px solid var(--line);
+      border-radius:14px; padding:16px;
+    }
+    .card .label{color:#9fb8da; font-weight:700}
+    .card .value{font-size:28px; font-weight:800; margin-top:6px}
+    .card.ok .value{color:var(--ok)}
+    .card.warn .value{color:#ff7272}
+
+    
+    .table-box{
+      background:var(--panel-2);
+      border:1px solid var(--line);
+      border-radius:14px;
+      overflow:hidden;
+    }
+    .table-title{
+      padding:12px 16px; font-weight:800; border-bottom:1px solid var(--line);
+      background:linear-gradient(180deg,#132742,#102239)
+    }
+    table{width:100%; border-collapse:collapse}
+    thead th{
+      background:#0f2240; color:#b9d6ff; font-weight:800; text-align:left; font-size:13px;
+      padding:12px 14px; border-bottom:1px solid var(--line);
+    }
+    tbody td{padding:12px 14px; border-bottom:1px solid var(--line); color:#dbe8ff}
+    tbody tr:hover{background:#0f2036}
+    .center{text-align:center}
+    .badge{
+      display:inline-block; padding:5px 10px; border-radius:999px; font-weight:800; font-size:12px;
+      border:1px solid var(--chip-border); background:var(--chip);
+    }
+    .badge-found{background:#0b3b2c;border-color:#0f6a4d;color:#8bf1c2}
+    .badge-lost{background:#381414;border-color:#6e2d2d;color:#ffb7b7}
+    .icon-btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      width:30px;height:30px;border-radius:10px; border:1px solid var(--chip-border);
+      background:var(--chip); cursor:pointer; user-select:none;
+    }
+    .icon-btn:hover{background:#233a5b}
+    .icon-trash{filter: drop-shadow(0 0 0);}
+    .icon-mail{filter: drop-shadow(0 0 0);}
+
+ 
+    @media (max-width: 980px){
+      .shell{grid-template-columns:1fr}
+      .sidebar{position:static; order:2}
+      .content{order:1}
+      .cards{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  
+  
+   
+
+  <main class="shell">
+   
+    <aside class="sidebar">
+      <div class="side-title">Admin Panel</div>
+      <button class="navbtn active">Dashboard</button>
+      <button class="navbtn" onclick="location.href='/admin/users'">Manage Users</button>
+      <button class="navbtn" onclick="location.href='/admin/listings'">Manage Listings</button>
+      <button class="navbtn" onclick="location.href='/admin/settings'">Settings</button>
+    </aside>
+
+    <section class="content">
+      <h1 class="page-title">Welcome, <%= (user && user.name) || 'Admin' %></h1>
+
+      <div class="cards">
+        <div class="card">
+          <div class="label">Total Reports</div>
+          <div class="value"><%= (totals && totals.total) || 0 %></div>
+        </div>
+        <div class="card ok">
+          <div class="label">Solved Cases</div>
+          <div class="value"><%= (totals && totals.solved) || 0 %></div>
+        </div>
+        <div class="card warn">
+          <div class="label">Pending Reports</div>
+          <div class="value"><%= (totals && totals.pending) || 0 %></div>
+        </div>
+      </div>
+
+      
+
+</body>
+</html>

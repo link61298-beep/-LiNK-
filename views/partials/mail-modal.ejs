@@ -1,0 +1,38 @@
+
+
+<style>
+  #mail-modal{ display:none; position:fixed; inset:0; align-items:center; justify-content:center; }
+  #mail-modal.open{ display:flex; }
+  .mail-backdrop{ position:absolute; inset:0;background:rgba(0,0,0,.6); }
+  .mail-card{ position:relative; z-index:10; background:#0f1723; border-radius:10px; padding:18px; width:420px; border:1px solid rgba(255,255,255,.06); box-shadow:0 10px 30px rgba(0,0,0,.6); color:#cfe3ff }
+  .mail-card input,.mail-card textarea{ width:100%; padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.02); color:inherit }
+  .mail-actions{ display:flex; gap:8px; justify-content:flex-end; margin-top:8px }
+  .mail-modal-close{ background:#777;padding:8px;border-radius:6px;color:#fff; cursor:pointer }
+  .mail-send-btn{ background:#22c55e;padding:8px;border-radius:6px;color:#fff;border:0; cursor:pointer }
+</style>
+
+<div id="mail-modal">
+  <div class="mail-backdrop mail-modal-close"></div>
+  <div class="mail-card" role="dialog" aria-modal="true">
+    <h3>Send Email</h3>
+    <form id="mail-form">
+      <input type="hidden" name="listingId" />
+      <div style="margin-top:8px">
+        <label>To</label><br/>
+        <input name="to" required />
+      </div>
+      <div style="margin-top:8px">
+        <label>Subject</label><br/>
+        <input name="subject" required value="Item found" />
+      </div>
+      <div style="margin-top:8px">
+        <label>Message</label><br/>
+        <textarea name="message" rows="5" required></textarea>
+      </div>
+      <div class="mail-actions">
+        <button type="button" class="mail-modal-close">Cancel</button>
+        <button type="submit" class="mail-send-btn">Send</button>
+      </div>
+    </form>
+  </div>
+</div>

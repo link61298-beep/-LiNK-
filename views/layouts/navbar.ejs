@@ -1,0 +1,56 @@
+<nav class="navbar">
+  <div class="nav-left">
+    <a class="brand" href="/">LiNK</a>
+
+    <% if (!isAdminArea) { %>
+ 
+      <a class="nav-link" href="/">Home</a>
+      <a class="nav-link" href="/report">Report Item</a>
+      <a class="nav-link" href="/view">View Items</a>
+    <% } %>
+  </div>
+
+  <div class="nav-right">
+    <% if (user) { %>
+     
+      <div class="user-dropdown">
+        <button id="userMenuBtn" class="user-btn">
+          <%= user.name || user.email || 'Account' %> ▾
+        </button>
+        <div id="userMenu" class="user-menu" hidden>
+          <% if (isAdminArea) { %>
+        
+            <a href="/">User Dashboard</a>
+          <% } else { %>
+          
+            <% if (user.is_admin) { %>
+              <a href="/admin/dashboard">Admin Panel</a>
+            <% } %>
+          <% } %>
+          <form action="/logout" method="post">
+            <button type="submit">Logout</button>
+          </form>
+        </div>
+      </div>
+    <% } else { %>
+
+      <a class="nav-btn login-btn" href="/login">Login</a>
+      <a class="nav-btn signup-btn" href="/signup">Sign Up</a>
+    <% } %>
+  </div>
+</nav>
+
+<script>
+(function(){
+  const btn = document.getElementById('userMenuBtn');
+  const menu = document.getElementById('userMenu');
+  if(!btn || !menu) return;
+  btn.addEventListener('click', (e)=>{
+    e.preventDefault();
+    menu.hidden = !menu.hidden;
+  });
+  document.addEventListener('click', (e)=>{
+    if(!menu.hidden && !e.target.closest('.user-dropdown')) menu.hidden = true;
+  });
+})();
+</script>

@@ -1,0 +1,24 @@
+<section class="page-wrap">
+  <div class="auth-card">
+    <h2 class="auth-title">Create account</h2>
+
+    <% if (error) { %>
+      <div class="alert"><%= error %></div>
+    <% } %>
+
+    <form action="/signup" method="post" class="auth-form">
+      <label>Username</label>
+      <input type="text" name="name" placeholder="Your name" required>
+
+      <label>Email/Gmail</label>
+      <input type="email" name="email" placeholder="you@example.com" required>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="At least 6 characters" required>
+
+      <button class="btn-primary" type="submit">Sign up</button>
+    </form>
+
+    <p class="alt-link">Already have an account? <a href="/login">Log in</a></p>
+  </div>
+</section>

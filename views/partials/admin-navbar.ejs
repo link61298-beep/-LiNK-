@@ -1,0 +1,34 @@
+<nav class="navbar">
+  <div class="nav-left">
+    <a class="brand" href="/">LiNK</a>
+  </div>
+
+  <div class="nav-right">
+    <% if (locals.user) { %>
+      <div class="profile">
+        <button class="profile-btn" type="button" aria-expanded="false">
+          <span class="avatar"><%= (user.name || 'U')[0].toUpperCase() %></span>
+          <span class="profile-name"><%= user.name %></span>
+          <span class="chev">▾</span>
+        </button>
+        <div class="profile-menu" hidden>
+          <a href="/dashboard">User Dashboard</a>
+          <a href="/logout">Logout</a>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</nav>
+<script>
+
+  (function(){
+    const btn = document.querySelector('.profile-btn');
+    const menu = document.querySelector('.profile-menu');
+    if(btn && menu){
+      btn.addEventListener('click', ()=> menu.hidden = !menu.hidden);
+      document.addEventListener('click', e=>{
+        if(!menu.contains(e.target) && !btn.contains(e.target)) menu.hidden = true;
+      });
+    }
+  })();
+</script>

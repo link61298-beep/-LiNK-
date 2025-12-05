@@ -1,0 +1,24 @@
+<section class="center-screen">
+  <div class="card-shell auth-card card-scroll">
+    <h2 class="auth-title">Login</h2>
+
+    <% if (error) { %>
+      <div class="alert"><%= error %></div>
+    <% } %>
+
+    <form action="/login" method="post" class="auth-form">
+      <label>Email/Gmail</label>
+      <input type="email" name="email" placeholder="you@example.com" required>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="••••••••" required>
+
+      <button class="btn-primary" type="submit">Login</button>
+
+
+      <input type="hidden" name="next" value="<%= typeof next !== 'undefined' ? next : '' %>">
+    </form>
+
+    <p class="alt-link">Don’t have an account? <a href="/signup">Create one</a></p>
+  </div>
+</section>
